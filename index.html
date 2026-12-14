@@ -1,4 +1,19 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html{background:#fbeee2}@media (prefers-color-scheme:dark){html{background:#1a1110}}:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#d9262e"><link rel="apple-touch-icon" href="icon-180.png"><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body><div id="splash" aria-hidden="true"><style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html{background:#fbeee2}@media (prefers-color-scheme:dark){html{background:#1a1110}}:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.grtools{margin-bottom:14px;gap:10px;flex-wrap:wrap;align-items:center}
+.grgrp{display:flex;flex-direction:column;gap:8px}
+.grh{font-size:16px;margin:6px 0 2px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.grh .grc{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gp.grd{display:block;padding:0}
+.grd>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 18px}
+.grd>summary::-webkit-details-marker{display:none}
+.grd>summary .n{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;min-width:22px}
+.grd .grt{display:flex;flex-direction:column;min-width:0;flex:1}
+.grd .grt .zh{font-size:17px}
+.grd .grvi{font-size:13.5px;color:var(--muted)}
+.grd .grb{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap;color:var(--muted)}
+.grd>summary::after{content:'›';font-size:20px;color:var(--muted);transition:transform .2s}
+.grd[open]>summary::after{transform:rotate(90deg)}
+.grbody{display:flex;flex-direction:column;gap:12px;padding:0 18px 18px}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#d9262e"><link rel="apple-touch-icon" href="icon-180.png"><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body><div id="splash" aria-hidden="true"><style>
 #splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 40%,#fffaf2 0%,#fbeee2 55%,#f5dccb 100%);color:#3a1d14;font-family:"Noto Serif SC","Songti SC","STSong",serif;transition:opacity .55s ease,transform .55s ease;overflow:hidden}
 @media (prefers-color-scheme:dark){#splash{background:radial-gradient(120% 90% at 50% 40%,#2a1714 0%,#1a1110 60%,#111715 100%);color:#fbe9e2}}
 html[data-sp="dark"] #splash{background:radial-gradient(120% 90% at 50% 40%,#2a1714 0%,#1a1110 60%,#111715 100%);color:#fbe9e2}
@@ -1961,9 +1976,9 @@ function segment(s){
 let route={view:'home',lesson:1,tab:'overview'};
 const TABS=[['overview','Tổng quan'],['texts','Bài khoá'],['vocab','Từ mới'],['grammar','Ngữ pháp'],['write','Tập viết'],['game','Trò chơi'],['practice','Bài tập'],['summary','Tổng kết']];
 const ROOTS=['home','lessons','hub','wbhome','me'];
-const SECOF={home:'home',lessons:'lessons',lesson:'lessons',hub:'hub',vocab:'hub',cards:'hub',quiz:'hub',tones:'hub',write:'hub',game:'hub',prspeak:'hub',prmake:'hub',prorder:'hub',prtr:'hub',prpara:'hub',wbext:'hub',wbhome:'wbhome',wb:'wbhome',me:'me',rank:'me',exam:'wbhome'};
-const VTITLE={vocab:['Từ vựng','词语表'],cards:['Thẻ nhớ','闪卡'],quiz:['Kiểm tra nhanh','小测验'],tones:['Phát âm','发音'],write:['Tập viết chữ Hán','写汉字'],game:['Trò chơi','游戏'],prspeak:['Luyện nói','跟读 · 说话'],prmake:['Đặt câu','造句'],prorder:['Sắp xếp câu','连词成句'],prtr:['Dịch câu','翻译'],prpara:['Đoạn văn','短文'],wbext:['Từ mở rộng','拓展词语'],rank:['Bảng xếp hạng tuần','排行榜'],exam:['Thi thử chuẩn HSK 3.0','模拟考试']};
-const VIEWS=['home','lessons','hub','me','wbhome','vocab','cards','quiz','tones','write','game','prspeak','prmake','prorder','prtr','prpara','wbext','rank','exam'];
+const SECOF={home:'home',lessons:'lessons',lesson:'lessons',hub:'hub',vocab:'hub',cards:'hub',quiz:'hub',tones:'hub',write:'hub',grammar:'hub',game:'hub',prspeak:'hub',prmake:'hub',prorder:'hub',prtr:'hub',prpara:'hub',wbext:'hub',wbhome:'wbhome',wb:'wbhome',me:'me',rank:'me',exam:'wbhome'};
+const VTITLE={vocab:['Từ vựng','词语表'],cards:['Thẻ nhớ','闪卡'],quiz:['Kiểm tra nhanh','小测验'],tones:['Phát âm','发音'],write:['Tập viết chữ Hán','写汉字'],grammar:['Tổng hợp ngữ pháp','语法总结'],game:['Trò chơi','游戏'],prspeak:['Luyện nói','跟读 · 说话'],prmake:['Đặt câu','造句'],prorder:['Sắp xếp câu','连词成句'],prtr:['Dịch câu','翻译'],prpara:['Đoạn văn','短文'],wbext:['Từ mở rộng','拓展词语'],rank:['Bảng xếp hạng tuần','排行榜'],exam:['Thi thử chuẩn HSK 3.0','模拟考试']};
+const VIEWS=['home','lessons','hub','me','wbhome','vocab','cards','quiz','tones','write','grammar','game','prspeak','prmake','prorder','prtr','prpara','wbext','rank','exam'];
 function normView(v){return v==='ach'?'me':v==='prhome'?'hub':v}
 function hashOf(){return route.view==='game'&&route.g?'game-'+route.g:route.view==='lesson'?'bai-'+route.lesson:route.view==='wb'?'bt-'+wbr.l:route.view}
 let navDepth=0;
@@ -2007,7 +2022,7 @@ function render(){
   requestAnimationFrame(()=>document.documentElement.style.setProperty('--hh',document.querySelector('.bar').offsetHeight+'px'));
   document.body.classList.toggle('notone',!store.tone);
   const ap=$('#app');const vk=route.view+'|'+(route.lesson||'')+'|'+(route.view==='wb'?wbr.l:'');if(render._last!==vk){render._last=vk;ap.classList.remove('pg-in');void ap.offsetWidth;ap.classList.add('pg-in');clearTimeout(render._t);render._t=setTimeout(()=>ap.classList.remove('pg-in'),700)}
-  ({home:renderHome,lessons:renderLessons,hub:renderHub,me:renderMe,rank:renderRank,exam:renderExam,lesson:renderLesson,vocab:renderVocab,cards:renderCards,quiz:renderQuiz,tones:renderTones,wb:renderWB,wbhome:renderWBHome,wbext:()=>{vsrc='ext';renderVocab()},prhome:renderPrHome,prspeak:renderPrSpeak,prmake:renderPrMake,prorder:renderPrOrder,prtr:renderPrTr,prpara:renderPrTr,ach:renderAch,write:renderWrite,game:renderGame}[route.view]||renderHome)();
+  ({home:renderHome,lessons:renderLessons,hub:renderHub,me:renderMe,rank:renderRank,exam:renderExam,lesson:renderLesson,vocab:renderVocab,cards:renderCards,quiz:renderQuiz,tones:renderTones,wb:renderWB,wbhome:renderWBHome,wbext:()=>{vsrc='ext';renderVocab()},prhome:renderPrHome,prspeak:renderPrSpeak,prmake:renderPrMake,prorder:renderPrOrder,prtr:renderPrTr,prpara:renderPrTr,ach:renderAch,write:renderWrite,grammar:renderGrammarAll,game:renderGame}[route.view]||renderHome)();
 }
 
 /* ---------- LESSONS (lộ trình) ---------- */
@@ -2041,6 +2056,8 @@ function renderHub(){
       ['cards','🃏','Thẻ nhớ','闪卡','Lật thẻ để nhớ từ, ôn lại những từ chưa thuộc.',`${unl} chưa biết`,'#f0a000'],
       ['quiz','✅','Kiểm tra nhanh','小测验','Trắc nghiệm nghĩa, pinyin, nghe chọn từ theo bài.','','#3478f6'],
       ['wbext','🧩','Từ mở rộng','拓展词语','Từ ngoài giáo trình gặp trong sách bài tập và đề thi.',typeof EXT!=='undefined'&&EXT.length?EXT.length+' từ':'','#8b5cf6']]],
+    ['Ngữ pháp','语法',[
+      ['grammar','📐','Tổng hợp ngữ pháp','语法总结','Toàn bộ điểm ngữ pháp HSK '+HSKLV+': giải thích, công thức, ví dụ. Xem theo bài hoặc chủ đề.',grPoints().length+' điểm','#14705a']]],
     ['Nghe – Nói','听说',[
       ['tones','🎵','Phát âm','发音','Thanh điệu, thanh mẫu, vận mẫu và luyện nghe phân biệt.','','#e5533d'],
       ['prspeak','🎙️','Luyện nói','跟读','Nghe câu mẫu, nói theo và được chấm phát âm.',pc('speak')?pc('speak')+' lượt':'','#1f9e74']]],
@@ -3077,7 +3094,7 @@ boat:`<svg class="sc" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice
     <g stroke="var(--scene-ink)" stroke-width="3" opacity=".5" stroke-linecap="round">${Array.from({length:7},(_,i)=>`<g class="pd" style="--d:${-i*.15}s"><line x1="${-170+i*50}" y1="-2" x2="${-170+i*50}" y2="-30"/><line x1="${-170+i*50}" y1="-14" x2="${-190+i*50}" y2="22"/></g>`).join('')}</g>
     <circle cx="246" cy="-56" r="4" fill="var(--scene-ink)" opacity=".6"/></g>
 </svg>`};
-const VIEWSCENE={write:'ink',game:'fireworks',home:'wall',lesson:'river',vocab:'ink',cards:'koi',quiz:'palace',tones:'panda',ach:'fireworks',wbhome:'lantern',wb:'lantern',wbmock:'palace',wbext:'ink',prhome:'temple',prspeak:'panda',prmake:'tea',prorder:'boat',prtr:'boat',prpara:'tea'};
+const VIEWSCENE={write:'ink',grammar:'tea',game:'fireworks',home:'wall',lesson:'river',vocab:'ink',cards:'koi',quiz:'palace',tones:'panda',ach:'fireworks',wbhome:'lantern',wb:'lantern',wbmock:'palace',wbext:'ink',prhome:'temple',prspeak:'panda',prmake:'tea',prorder:'boat',prtr:'boat',prpara:'tea'};
 function setScene(view){const key=VIEWSCENE[view]||'wall';const el=document.getElementById('scene');if(!el||el.dataset.k===key)return;el.dataset.k=key;el.classList.remove('show');
   setTimeout(()=>{if(el.dataset.k!==key)return;el.innerHTML=(SCENES[key]||'').replace(/preserveAspectRatio="[^"]*"/g,innerWidth<760?'preserveAspectRatio="xMidYMax meet"':'$&');el.className='sc-'+key;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')))},el.innerHTML?250:0)}
 
@@ -3416,6 +3433,59 @@ function initWriteFree(root){
 const WRITE_TIP=`<div class="tip"><b>Cách luyện</b><span>Ô trái: bấm “▶ Thứ tự nét” để xem chữ được viết từng nét, hoặc “Nét tiếp” để đi chậm từng nét. Ô phải: dùng ngón tay hoặc chuột tô theo chữ mờ, xong bấm “Xoá ô viết” để viết lại.</span></div>`;
 function tabWrite(L){const ws=writeWords(L.id);const n=new Set(ws.flatMap(w=>hanOf(w.zh))).size;
   return `<div class="stack">${WRITE_TIP}<p class="muted" style="margin:0">Bài ${L.id} có ${ws.length} từ mới · ${n} chữ Hán khác nhau.</p>${ws.map(writeBlock).join('')}${writeFree()}</div>`}
+/* ---------- Tổng hợp ngữ pháp (theo cấp HSK đang chọn) ---------- */
+let grMode='lesson',grQ='';
+const GRCATS=[
+  ['order','Trật tự từ & thành phần câu','语序与句子成分',/语序|状语|定语|顺序/],
+  ['q','Câu hỏi','疑问句',/问句|疑问|正反问/],
+  ['cmp','Câu so sánh','比较句',/比较/],
+  ['cplx','Câu ghép','复句',/复句/],
+  ['comp','Bổ ngữ','补语',/补语/],
+  ['part','Trợ từ','助词',/助词/],
+  ['modal','Động từ năng nguyện','能愿动词',/能愿动词/],
+  ['adv','Phó từ','副词',/副词/],
+  ['red','Lặp lại (trùng điệp)','重叠',/重叠/],
+  ['num','Số, thời gian, tiền','数量与时间',/数字|时间的表达|钱数|概数|序数/],
+  ['pat','Cấu trúc & cụm cố định','固定格式',/格式|短语|结构/],
+  ['sent','Các kiểu câu đặc biệt','特殊句型',/句/],
+  ['other','Từ loại & cách dùng khác','其他',/./]];
+function grPoints(){const out=[];
+  LESSONS.forEach(L=>{
+    if(!L.grammar.length&&HSKLV===1&&L.id===1)out.push({lid:1,zh:'问候语',vi:'Câu chào hỏi, cảm ơn, tạm biệt',explain:'Bài 1 tập trung vào câu chào hỏi, cảm ơn, tạm biệt và cách dùng đại từ kính trọng “您” với người lớn tuổi hoặc người mình kính trọng.',formula:'你好 / 您好 · 谢谢 — 不客气 · 再见',examples:[{zh:'你好！',py:'Nǐ hǎo!',vi:'Xin chào!'},{zh:'您好！',py:'Nín hǎo!',vi:'Kính chào (trang trọng)'},{zh:'大家好！',py:'Dàjiā hǎo!',vi:'Chào mọi người!'},{zh:'谢谢！——不客气！',py:'Xièxie! — Bú kèqi!',vi:'Cảm ơn! — Đừng khách sáo!'},{zh:'再见！',py:'Zàijiàn!',vi:'Tạm biệt!'}],cat:'other'});
+    L.grammar.forEach(g=>out.push({...g,lid:L.id,cat:(GRCATS.find(c=>c[3].test(g.zh))||GRCATS[GRCATS.length-1])[0]}))});
+  out.forEach((g,i)=>g.n=i+1);return out}
+function grItem(g){
+  const hay=[g.zh,g.vi,g.explain,g.formula,...(g.examples||[]).flatMap(e=>[e.zh,e.py,e.vi])].join(' ').toLowerCase();
+  return `<details class="card gp grd" data-grs="${esc(hay)}">
+    <summary><span class="n">${g.n}</span><span class="grt"><span class="zh">${esc(g.zh)}</span><span class="grvi">${esc(g.vi)}</span></span><span class="grb">Bài ${g.lid}</span></summary>
+    <div class="grbody">
+      ${g.explain?`<p style="margin:0">${esc(g.explain)}</p>`:''}
+      ${g.formula?`<div class="formula">${esc(g.formula)}</div>`:''}
+      <div>${(g.examples||[]).map(e=>`<div class="ex">${spkBtn(e.zh.split('——')[0].split('→')[0])}<div style="min-width:0"><div class="zh">${esc(e.zh)}</div><div class="py">${colorPy(e.py)}</div><div class="vi">${esc(e.vi)}</div></div></div>`).join('')}</div>
+      <div><button class="btn sm" data-grlesson="${g.lid}">Mở bài ${g.lid} →</button></div>
+    </div></details>`}
+function renderGrammarAll(){
+  const P=grPoints();
+  const groups=grMode==='topic'
+    ?GRCATS.map(c=>[c[1],c[2],P.filter(g=>g.cat===c[0])]).filter(x=>x[2].length)
+    :LESSONS.map(L=>[`Bài ${L.id} · ${L.vi}`,L.zh,P.filter(g=>g.lid===L.id)]).filter(x=>x[2].length);
+  app.innerHTML=`<div class="vhero"><div><h2>Tổng hợp ngữ pháp HSK ${HSKLV} <span class="zh muted" style="font-size:16px;font-weight:400">语法总结</span></h2><p class="muted">${P.length} điểm ngữ pháp trong 15 bài của giáo trình New HSK ${HSKLV}. Bấm vào từng mục để xem giải thích, công thức và ví dụ.</p></div></div>
+  <div class="row grtools">
+    <div class="chips"><button class="chip" aria-pressed="${grMode==='lesson'}" data-grmode="lesson">Theo bài</button><button class="chip" aria-pressed="${grMode==='topic'}" data-grmode="topic">Theo chủ đề</button></div>
+    <input class="search" id="grQ" value="${esc(grQ)}" placeholder="Tìm: 了, bổ ngữ, so sánh…" style="max-width:300px">
+    <button class="btn sm" data-grall>Mở tất cả</button>
+  </div>
+  <div class="stack" id="grList">${groups.map(([t,z,items])=>`<section class="grgrp"><h3 class="grh">${esc(t)} <span class="zh muted">${esc(z)}</span><span class="grc">${items.length}</span></h3><div class="stack">${items.map(grItem).join('')}</div></section>`).join('')}<div class="empty" id="grEmpty" hidden>Không có điểm ngữ pháp nào khớp.</div></div>`;
+  const inp=$('#grQ');inp.addEventListener('input',()=>{grQ=inp.value;grFilter()});grFilter();
+}
+function grFilter(){const q=grQ.trim().toLowerCase();let any=0;
+  app.querySelectorAll('.grgrp').forEach(s=>{let n=0;s.querySelectorAll('.grd').forEach(d=>{const ok=!q||d.dataset.grs.includes(q);d.hidden=!ok;if(ok)n++;if(q&&ok)d.open=true});s.hidden=!n;any+=n});
+  const e=$('#grEmpty');if(e)e.hidden=!!any}
+document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-grmode]');if(m){grMode=m.dataset.grmode;renderGrammarAll();return}
+  const a=e.target.closest('[data-grall]');if(a){const ds=[...app.querySelectorAll('.grd:not([hidden])')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);a.textContent=open?'Thu gọn tất cả':'Mở tất cả';return}
+  const l=e.target.closest('[data-grlesson]');if(l){go('lesson',{lesson:+l.dataset.grlesson,tab:'grammar'});return}
+});
 function renderWrite(){
   const ws=writeWords(wrL);const q=wrQ.trim();
   const list=q?WORDS.filter(w=>w.zh.includes(q)||w.py.toLowerCase().includes(q.toLowerCase())||w.vi.toLowerCase().includes(q.toLowerCase())).slice(0,30):ws;
