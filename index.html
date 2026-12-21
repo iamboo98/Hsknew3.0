@@ -1711,6 +1711,7 @@ button.mrow{cursor:pointer}button.mrow:hover{background:var(--surface-2)}
       <div class="srow"><span>Giao diện</span><div class="seg"><button data-set="theme" data-v="auto">Tự động</button><button data-set="theme" data-v="light">Sáng</button><button data-set="theme" data-v="dark">Tối</button></div></div>
       <div class="srow"><span>Cỡ chữ</span><div class="seg"><button data-set="fs" data-v="1">Vừa</button><button data-set="fs" data-v="1.12">Lớn</button><button data-set="fs" data-v="1.25">Rất lớn</button></div></div>
       <div class="srow col"><span>Tốc độ đọc <b id="rateVal" class="muted"></b></span><div class="seg rates"><button data-set="rate" data-v="0.5">0.5×</button><button data-set="rate" data-v="0.75">0.75×</button><button data-set="rate" data-v="1">1×</button><button data-set="rate" data-v="1.25">1.25×</button><button data-set="rate" data-v="1.5">1.5×</button></div></div>
+      <div class="srow col"><span>Tốc độ viết nét chữ</span><div class="seg rates"><button data-set="hzspd" data-v="0.25">0.25×</button><button data-set="hzspd" data-v="0.5">0.5×</button><button data-set="hzspd" data-v="0.75">0.75×</button><button data-set="hzspd" data-v="1">1×</button><button data-set="hzspd" data-v="1.5">1.5×</button></div></div>
       <div class="srow"><span>Âm thanh khi trả lời</span><div class="seg"><button data-set="sfx" data-v="1">Bật</button><button data-set="sfx" data-v="0">Tắt</button></div></div>
       <div class="srow"><span>Giọng đọc mẫu</span><div class="seg"><button data-set="voice" data-v="orig">Bản gốc</button><button data-set="voice" data-v="tts">Giọng máy</button></div></div>
       <div class="srow"><span>Màu thanh điệu</span><div class="seg"><button data-set="tone" data-v="1">Bật</button><button data-set="tone" data-v="0">Tắt</button></div></div>
@@ -1899,13 +1900,13 @@ function addXP(n){if(!n)return;try{markSession()}catch(e){}const k=dkey(new Date
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=$('#confetti');cv.hidden=false;const c=cv.getContext('2d');const W=cv.width=innerWidth,H=cv.height=innerHeight;
   const cols=['#0f9e78','#f4b400','#ff7a1a','#3478f6','#ec4899','#8b5cf6'];const P=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,s:Math.random()*7+4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]}));
   let f=0;(function tick(){c.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);c.restore()});if(++f<110)requestAnimationFrame(tick);else{c.clearRect(0,0,W,H);cv.hidden=true}})()}
-function syncSettings(){document.querySelectorAll('[data-set]').forEach(b=>{const k=b.dataset.set,v=b.dataset.v;const cur=k==='rate'?String(store.rate||1):k==='sfx'?(store.sfx===0?'0':'1'):k==='tone'?(store.tone?'1':'0'):k==='voice'?(store.voice==='tts'?'tts':'orig'):k==='theme'?(store.theme||'auto'):k==='fs'?String(store.fs||1):String(store.goal);b.setAttribute('aria-pressed',String(cur===v))})}
+function syncSettings(){document.querySelectorAll('[data-set]').forEach(b=>{const k=b.dataset.set,v=b.dataset.v;const cur=k==='rate'?String(store.rate||1):k==='sfx'?(store.sfx===0?'0':'1'):k==='tone'?(store.tone?'1':'0'):k==='voice'?(store.voice==='tts'?'tts':'orig'):k==='theme'?(store.theme||'auto'):k==='fs'?String(store.fs||1):k==='hzspd'?String(hzSpd()):String(store.goal);b.setAttribute('aria-pressed',String(cur===v))})}
 document.addEventListener('click',e=>{
   if(e.target.closest('#themeBtn')){store.theme=isDark()?'light':'dark';applyPrefs();save();try{syncSettings()}catch(_){}const b=$('#themeBtn');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');return}
   if(e.target.closest('#rateBtn')){const r=store.rate||1;const nx=RATES[(RATES.indexOf(r)+1)%RATES.length]||1;setRate(nx);toast('Tốc độ đọc: '+nx+'×');return}
   const g=e.target.closest('#gearBtn');const panel=$('#settings');
   if(g){panel.hidden=!panel.hidden;g.setAttribute('aria-expanded',String(!panel.hidden));return}
-  const s=e.target.closest('[data-set]');if(s){const k=s.dataset.set,v=s.dataset.v;if(k==='theme'){store.theme=v==='auto'?null:v;applyPrefs()}else if(k==='fs'){store.fs=+v;applyPrefs()}else if(k==='voice'){store.voice=v;speak('你好')}else if(k==='rate'){setRate(+v);speak('你好')}else if(k==='sfx'){store.sfx=+v;if(+v)sfx(true)}else if(k==='tone'){store.tone=v==='1';render()}else{store.goal=+v;if(route.view==='home')render()}save();syncSettings();return}
+  const s=e.target.closest('[data-set]');if(s){const k=s.dataset.set,v=s.dataset.v;if(k==='theme'){store.theme=v==='auto'?null:v;applyPrefs()}else if(k==='fs'){store.fs=+v;applyPrefs()}else if(k==='voice'){store.voice=v;speak('你好')}else if(k==='rate'){setRate(+v);speak('你好')}else if(k==='sfx'){store.sfx=+v;if(+v)sfx(true)}else if(k==='tone'){store.tone=v==='1';render()}else if(k==='hzspd'){setHzSpd(+v)}else{store.goal=+v;if(route.view==='home')render()}save();syncSettings();return}
   if(panel&&!panel.hidden&&!e.target.closest('#settings'))panel.hidden=true;
 });
 
@@ -2706,7 +2707,7 @@ function hzCard(ch,word,label){
       <div class="tzg hzbox">${hzSvg(ch)}</div>
       <div class="tzg hzbox trace"><span class="guide">${esc(ch)}</span><canvas></canvas></div>
     </div>
-    <div class="row" style="gap:6px"><button class="btn sm" data-hzplay>▶ Thứ tự nét</button><button class="btn sm" data-hzstep>Nét tiếp</button><button class="btn sm" data-hzclear>Xoá ô viết</button><span class="muted hzcount" style="font-size:12px"></span></div>
+    <div class="row" style="gap:6px"><button class="btn sm" data-hzplay>▶ Thứ tự nét</button><button class="btn sm" data-hzstep>Nét tiếp</button><button class="btn sm" data-hzclear>Xoá ô viết</button><button class="btn sm" data-hzspd title="Đổi tốc độ viết nét" aria-label="Tốc độ viết nét">${hzSpdLbl()}</button><span class="muted hzcount" style="font-size:12px"></span></div>
     ${word?`<div class="row" style="flex-wrap:nowrap">${spkBtn(word)}<span class="zh" style="font-size:18px">${esc(word)}</span></div>`:''}
   </div>`;
 }
@@ -2741,9 +2742,13 @@ function initTrace(cv){
 function hzReset(svg){svg._i=0;svg.querySelectorAll('.ink').forEach(p=>{p.style.transition='none';p.style.strokeDashoffset=p.dataset.len})}
 function hzShow(svg,i,dur){const p=svg.querySelectorAll('.ink')[i];if(!p)return;void p.getBoundingClientRect();p.style.transition=`stroke-dashoffset ${dur}ms linear`;p.style.strokeDashoffset=0}
 function hzCount(card,svg){const c=card.querySelector('.hzcount');if(c)c.textContent=`nét ${svg._i||0}/${svg.dataset.n}`}
+const HZSPDS=[.25,.5,.75,1,1.5];
+function hzSpd(){const v=+store.hzSpd;return HZSPDS.includes(v)?v:1}
+function hzSpdLbl(){const v=hzSpd();return (v<1?'🐢 ':v>1?'🐇 ':'')+v+'×'}
+function setHzSpd(v){store.hzSpd=v;save();document.querySelectorAll('[data-hzspd]').forEach(b=>b.textContent=hzSpdLbl());try{syncSettings()}catch(_){}}
 async function hzPlay(card){try{stTick('hz')}catch(_){}const svg=card.querySelector('.hzsvg');if(!svg)return;const tok=svg._tok=(svg._tok||0)+1;hzReset(svg);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for(let i=0;i<+svg.dataset.n;i++){if(svg._tok!==tok)return;const p=svg.querySelectorAll('.ink')[i];const dur=reduce?1:Math.min(900,Math.max(300,+p.dataset.len*0.7));hzShow(svg,i,dur);svg._i=i+1;hzCount(card,svg);await new Promise(r=>setTimeout(r,dur+180))}}
+  for(let i=0;i<+svg.dataset.n;i++){if(svg._tok!==tok)return;const p=svg.querySelectorAll('.ink')[i];const sp=hzSpd();const dur=reduce?1:Math.round(Math.min(900,Math.max(300,+p.dataset.len*0.7))/sp);hzShow(svg,i,dur);svg._i=i+1;hzCount(card,svg);await new Promise(r=>setTimeout(r,dur+(reduce?180:Math.round(180/sp))))}}
 
 /* ---------- Kiểm tra mô phỏng ---------- */
 function testHtml(T,key){
@@ -2821,7 +2826,8 @@ document.addEventListener('click',e=>{
   const card=t.closest('[data-hzcard]');
   if(card){
     if(t.closest('[data-hzplay]')){hzPlay(card);return}
-    if(t.closest('[data-hzstep]')){const svg=card.querySelector('.hzsvg');if(!svg)return;svg._tok=(svg._tok||0)+1;if((svg._i||0)>=+svg.dataset.n)hzReset(svg);hzShow(svg,svg._i||0,450);svg._i=(svg._i||0)+1;hzCount(card,svg);return}
+    if(t.closest('[data-hzstep]')){const svg=card.querySelector('.hzsvg');if(!svg)return;svg._tok=(svg._tok||0)+1;if((svg._i||0)>=+svg.dataset.n)hzReset(svg);hzShow(svg,svg._i||0,Math.round(450/hzSpd()));svg._i=(svg._i||0)+1;hzCount(card,svg);return}
+    if(t.closest('[data-hzspd]')){const cyc=[1,.75,.5,.25,1.5];const nx=cyc[(cyc.indexOf(hzSpd())+1)%cyc.length];setHzSpd(nx);toast('Tốc độ viết nét: '+nx+'×');return}
     if(t.closest('[data-hzclear]')){card.querySelector('canvas')?._clear();return}
   }
   const wl=t.closest('[data-wbopen]');if(wl){wbr.l=+wl.dataset.wbopen;wbr.tab=wl.dataset.wbt||'book';go('wb');return}
@@ -3430,7 +3436,7 @@ function initWriteFree(root){
   const go=()=>{const v=hanOf(($('#hzIn').value||'').trim());const box=$('#hzFree');if(!v.length){box.innerHTML='';return}
     box.innerHTML=v.map(c=>HZOK(c)?hzCard(c,''):`<p class="muted">Chưa có dữ liệu nét cho chữ “${esc(c)}”. App có dữ liệu cho mọi chữ trong giáo trình và sách bài tập.</p>`).join('');box.querySelectorAll('.trace canvas').forEach(initTrace)};
   $('#hzGo')?.addEventListener('click',go);$('#hzIn')?.addEventListener('keydown',e=>{if(e.key==='Enter')go()});}
-const WRITE_TIP=`<div class="tip"><b>Cách luyện</b><span>Ô trái: bấm “▶ Thứ tự nét” để xem chữ được viết từng nét, hoặc “Nét tiếp” để đi chậm từng nét. Ô phải: dùng ngón tay hoặc chuột tô theo chữ mờ, xong bấm “Xoá ô viết” để viết lại.</span></div>`;
+const WRITE_TIP=`<div class="tip"><b>Cách luyện</b><span>Ô trái: bấm “▶ Thứ tự nét” để xem chữ được viết từng nét, hoặc “Nét tiếp” để đi chậm từng nét. Nét chạy nhanh quá thì bấm nút tốc độ (1×) để chuyển sang 0.75×, 0.5× hoặc 0.25×. Ô phải: dùng ngón tay hoặc chuột tô theo chữ mờ, xong bấm “Xoá ô viết” để viết lại.</span></div>`;
 function tabWrite(L){const ws=writeWords(L.id);const n=new Set(ws.flatMap(w=>hanOf(w.zh))).size;
   return `<div class="stack">${WRITE_TIP}<p class="muted" style="margin:0">Bài ${L.id} có ${ws.length} từ mới · ${n} chữ Hán khác nhau.</p>${ws.map(writeBlock).join('')}${writeFree()}</div>`}
 /* ---------- Tổng hợp ngữ pháp (theo cấp HSK đang chọn) ---------- */
