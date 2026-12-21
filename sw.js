@@ -1,3 +1,4 @@
+// Phiên bản app: 3.8 — đổi dòng này mỗi lần cập nhật để máy học viên nhận biết có bản mới.
 const C='hsk-v3-1';
 const META='hsk-meta';
 self.addEventListener('install',e=>self.skipWaiting());

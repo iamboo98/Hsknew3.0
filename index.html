@@ -1529,6 +1529,7 @@ button.mrow{cursor:pointer}button.mrow:hover{background:var(--surface-2)}
 @keyframes ntIn{from{transform:translate(-50%,-20px);opacity:0}}
 .wnpop .wncard{background:var(--surface);color:var(--ink);border-radius:24px;max-width:460px;width:100%;max-height:86vh;overflow:auto;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:rkPop .45s cubic-bezier(.2,1.3,.4,1)}
 .wnhead{display:flex;gap:14px;align-items:center;margin-bottom:12px}.wnic{font-size:40px}.wnhead small{display:block;color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em}.wnhead b{font-size:19px;line-height:1.25}
+.wnsub{margin:4px 0 8px;font-size:15px}.wnsub small{font-weight:500;color:var(--muted);font-size:12px}
 .wnlist{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
 .wnlist li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--surface-2)}.wnlist li span{font-size:22px}.wnlist li p{margin:0;font-size:14px;line-height:1.45}
 .bar .logo{min-width:0}.bar .logo>span:last-child{min-width:0}.bar .logo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3922,10 +3923,16 @@ document.addEventListener('click',e=>{if(e.target.closest('#acctBtn')){menu.inne
 
 /* ---- notice banner from admin ---- */
 function showNotice(){let n=document.getElementById('noticeBar');const t=(settings.notice||'').trim();const seen=localStorage.getItem('hsk-notice-seen');
+  /* lưu thông báo của quản lý vào chuông 🔔 để xem lại được sau khi bấm "Đã hiểu" */
+  if(t){try{let h=0;for(const ch of t)h=(h*31+ch.codePointAt(0))|0;ntAdd('ad'+(h>>>0).toString(36),'📢','Thông báo từ quản lý',t,'notice')}catch(e){}}
   if(!t||seen===t){if(n)n.remove();return}
   if(!n){n=document.createElement('div');n.id='noticeBar';document.querySelector('.bar').after(n)}
   n.innerHTML=`<div class="wrap"><span>📢 ${esc2(t)}</span><button class="aglink" id="noticeX">Đã hiểu</button></div>`;
   n.querySelector('#noticeX').onclick=()=>{localStorage.setItem('hsk-notice-seen',t);n.remove()}}
+window.HSKNOTICE=showNotice;
+/* quản lý đổi thông báo khi học viên đang mở app: đọc lại khi quay lại app (tối đa 1 lần / 5 phút) */
+let noticeAt=0;addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||!me||Date.now()-noticeAt<5*60000)return;noticeAt=Date.now();
+  try{const sd=await fs.collection('settings').doc('app').get();if(sd.exists){settings=Object.assign({},settings,sd.data());showNotice()}}catch(e){}});
 
 /* ---- auth state ---- */
 loginForm();
@@ -4398,8 +4405,17 @@ function myUse(){const U=window.HSKUSE&&window.HSKUSE.t?window.HSKUSE:LU;const k
 const fmtDur2=s=>{s=Math.round(s||0);if(s<60)return '0 phút';const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+' giờ'+(m?' '+m+' phút':''):m+' phút'};
 
 /* ================= THÔNG BÁO · NHẮC HỌC · CÓ GÌ MỚI ================= */
-const APP_VER='3.5';
+const APP_VER='3.8';
 const CHANGELOG=[
+  {v:'3.8',d:'21/12/2026',t:'Pinyin đầy đủ & chỉnh tốc độ viết nét',ic:'🔤',items:[
+    ['🔤','Thêm pinyin cho các câu, cụm tiếng Trung còn thiếu ở HSK 1 và HSK 2 (bài khoá, nghe, đọc, sách bài tập).'],
+    ['✍️','Chỉnh được tốc độ hoạt hình viết nét chữ (0,25× – 1,5×) ngay trên thẻ chữ hoặc trong Cài đặt.']]},
+  {v:'3.7',d:'17/12/2026',t:'Đáp án phần Nghe sách bài tập HSK 2',ic:'🎧',items:[
+    ['🎧','Đủ đáp án cho 175 câu nghe trong sách bài tập HSK 2 (15 bài và đề thi thử): làm xong là biết đúng sai ngay.'],
+    ['📊','Phần Nghe nay được chấm điểm cùng các phần khác.']]},
+  {v:'3.6',d:'14/12/2026',t:'Tổng hợp ngữ pháp & đủ nét chữ',ic:'📘',items:[
+    ['📘','Mục Tổng hợp ngữ pháp riêng cho HSK 1 và HSK 2: xem theo bài hoặc theo chủ đề, có ô tìm kiếm.'],
+    ['✍️','Đủ thứ tự nét cho cả 802 chữ trong giáo trình và sách bài tập HSK 1–2.']]},
   {v:'3.5',d:'15/11/2026',t:'Thống kê thời gian học',ic:'⏱️',items:[
     ['⏱️','Trang Tôi hiển thị thời gian bạn đã học: hôm nay, 7 ngày qua và tổng cộng (đồng bộ giữa các máy khi đăng nhập).'],
     ['🟢','Quản trị viên xem được ai đang online, đang học bài nào, trên thiết bị gì, và thời gian dùng app của từng người.']]},
@@ -4457,10 +4473,14 @@ async function remindTick(){const today=dkey(new Date());
 function showBanner(text,btn,go,reload){let b=document.getElementById('ntBanner');if(b)b.remove();b=document.createElement('div');b.id='ntBanner';
   b.innerHTML=`<span>${esc(text)}</span>${btn?`<button class="btn sm pri" id="ntBGo">${esc(btn)}</button>`:''}<button class="ntx" id="ntBX" aria-label="Đóng">✕</button>`;document.body.appendChild(b);
   b.querySelector('#ntBX').onclick=()=>b.remove();const g=b.querySelector('#ntBGo');if(g)g.onclick=()=>{b.remove();if(reload)location.reload();else go&&go!=='home'?go2(go):go2('home')}}
-function go2(t){if(t.startsWith('whatsnew:'))return whatsNew(t.slice(9));if(t==='cards'){try{fc.src='tb';fc.lessons=LESSONS.map(L=>L.id);fc.pick='unk';buildDeck();fc._built=true}catch(e){}}go(t)}
-function whatsNew(v){const c=CHANGELOG.find(x=>x.v===v)||CHANGELOG[0];NT.read['ver'+c.v]=1;ntSave();ntBadge();
+function go2(t){if(t==='notice'){try{localStorage.removeItem('hsk-notice-seen');window.HSKNOTICE&&window.HSKNOTICE();scrollTo(0,0)}catch(e){}return}if(t.startsWith('whatsnew:'))return whatsNew(t.slice(9));if(t==='cards'){try{fc.src='tb';fc.lessons=LESSONS.map(L=>L.id);fc.pick='unk';buildDeck();fc._built=true}catch(e){}}go(t)}
+const verNum=v=>{const [a,b]=String(v||'0').split('.').map(Number);return (a||0)*1000+(b||0)};
+function whatsNew(v,since){const c=CHANGELOG.find(x=>x.v===v)||CHANGELOG[0];
+  /* nếu bỏ lỡ nhiều bản (since = bản đã xem lần trước), gộp tất cả bản mới vào một bảng, tối đa 4 bản */
+  const cs=since?CHANGELOG.filter(x=>verNum(x.v)>verNum(since)&&verNum(x.v)<=verNum(c.v)).slice(0,4):[c];if(!cs.length)cs.push(c);
+  cs.forEach(x=>NT.read['ver'+x.v]=1);ntSave();ntBadge();
   const el=document.createElement('div');el.className='achpop wnpop';
-  el.innerHTML=`<div class="wncard"><div class="wnhead"><span class="wnic">${c.ic}</span><div><small>Phiên bản ${c.v} · ${c.d}</small><b>${esc(c.t)}</b></div></div><ul class="wnlist">${c.items.map(([i,t])=>`<li><span>${i}</span><p>${esc(t)}</p></li>`).join('')}</ul><div class="row" style="justify-content:flex-end;gap:8px">${!RM.on?'<button class="btn sm" data-wnrm>🔔 Bật nhắc học</button>':''}<button class="btn sm pri" data-wnok>Khám phá ngay</button></div></div>`;
+  el.innerHTML=`<div class="wncard"><div class="wnhead"><span class="wnic">${c.ic}</span><div><small>Phiên bản ${c.v} · ${c.d}</small><b>${cs.length>1?'Có gì mới từ lần trước bạn mở app':esc(c.t)}</b></div></div>${cs.map(x=>`${cs.length>1?`<h4 class="wnsub">${x.ic} ${esc(x.t)} <small>· ${x.v} · ${x.d}</small></h4>`:''}<ul class="wnlist">${x.items.map(([i,t])=>`<li><span>${i}</span><p>${esc(t)}</p></li>`).join('')}</ul>`).join('')}<div class="row" style="justify-content:flex-end;gap:8px">${!RM.on?'<button class="btn sm" data-wnrm>🔔 Bật nhắc học</button>':''}<button class="btn sm pri" data-wnok>Khám phá ngay</button></div></div>`;
   document.body.appendChild(el);el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-wnok]'))el.remove();if(e.target.closest('[data-wnrm]')){el.remove();openNotif()}})}
 function openNotif(){let p=document.getElementById('ntPanel');if(!p){p=document.createElement('div');p.id='ntPanel';p.className='settings';document.body.appendChild(p)}
   const perm=('Notification' in window)?Notification.permission:'unsupported';
@@ -4496,8 +4516,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){const p=document.getElementB
   if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;ntAdd('upd'+Date.now().toString().slice(0,8),'🆕','Đã có bản cập nhật mới','Tải lại app để dùng phiên bản mới nhất.','');if(RM.upd)showBanner('🆕 Đã có bản cập nhật mới của app.','Tải lại',null,true)});
     setInterval(()=>swReg().then(r=>r&&r.update().catch(()=>{})),30*60000)}
+  /* báo bản mới kể cả khi sw.js không đổi: so số phiên bản trong index.html trên máy chủ với bản đang chạy */
+  let verWarned=false;const verCheck=async()=>{if(verWarned)return;try{const r=await fetch('./index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+      const m=(await r.text()).match(/const APP_VER='([\d.]+)'/);if(!m||verNum(m[1])<=verNum(APP_VER))return;verWarned=true;
+      ntAdd('upd'+m[1],'🆕','Đã có bản cập nhật '+m[1],'Tải lại app để dùng phiên bản mới nhất.','');if(RM.upd)showBanner('🆕 Đã có bản cập nhật mới của app.','Tải lại',null,true)}catch(e){}};
+  setTimeout(verCheck,8000);setInterval(verCheck,30*60000);addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verCheck()});
   let seen='';try{seen=localStorage.getItem('hsk-ver')||''}catch(e){}
-  if(seen!==APP_VER){try{localStorage.setItem('hsk-ver',APP_VER)}catch(e){}if(RM.upd)setTimeout(()=>{if(!document.querySelector('#authGate:not([hidden])'))whatsNew(APP_VER);else{const iv=setInterval(()=>{if(!document.querySelector('#authGate:not([hidden])')){clearInterval(iv);whatsNew(APP_VER)}},1000)}},3400)}
+  if(seen!==APP_VER){try{localStorage.setItem('hsk-ver',APP_VER)}catch(e){}if(RM.upd)setTimeout(()=>{if(!document.querySelector('#authGate:not([hidden])'))whatsNew(APP_VER,seen);else{const iv=setInterval(()=>{if(!document.querySelector('#authGate:not([hidden])')){clearInterval(iv);whatsNew(APP_VER,seen)}},1000)}},3400)}
 })();
 
 /* ================= BÀI THI MÔ PHỎNG CHUẨN HSK 3.0 ================= */
